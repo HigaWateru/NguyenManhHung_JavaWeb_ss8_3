@@ -1,0 +1,12 @@
+Input:
+withdrawAmount: 55000
+Output: Thoả mãn >= 50000, ⁝ 10000
+        Báo lỗi < 50000, không chia hết cho 10000, null, < 0
+
+Giải pháp: Dùng @MultipleOfTenThousand
+
+Tách logic validate ra khỏi controller
+Nếu value == null gọi @NotNull
+Nếu value < 50000 return false
+Nếu value % 10000 != 0 return false
+Còn lại return true
